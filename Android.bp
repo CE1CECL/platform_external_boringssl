@@ -808,6 +808,7 @@ cc_library_static {
     name: "libbssl_rust_support",
     host_supported: true,
     defaults: ["boringssl_flags"],
+    cflags: ["-fvisibility=default"],
     srcs: ["src/rust/bssl-sys/rust_wrapper.c"],
     shared_libs: [
         "libcrypto",
@@ -881,6 +882,7 @@ rust_library_rlib {
     whole_static_libs: [
         "libbssl_rust_support",
     ],
+    extra_exported_symbols: "libbssl_sys_extra_rust_funcs.map.txt",
     min_sdk_version: "29",
     apex_available: [
         "//apex_available:platform",
