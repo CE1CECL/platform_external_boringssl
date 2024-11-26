@@ -132,7 +132,11 @@ set(crypto_sources
   ${BORINGSSL_ROOT}src/crypto/keccak/keccak.c
   ${BORINGSSL_ROOT}src/crypto/kyber/kyber.c
   ${BORINGSSL_ROOT}src/crypto/lhash/lhash.c
+  ${BORINGSSL_ROOT}src/crypto/md4/md4.c
+  ${BORINGSSL_ROOT}src/crypto/md5/md5.c
   ${BORINGSSL_ROOT}src/crypto/mem.c
+  ${BORINGSSL_ROOT}src/crypto/mldsa/mldsa.c
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem.cc
   ${BORINGSSL_ROOT}src/crypto/obj/obj.c
   ${BORINGSSL_ROOT}src/crypto/obj/obj_xref.c
   ${BORINGSSL_ROOT}src/crypto/pem/pem_all.c
@@ -153,26 +157,37 @@ set(crypto_sources
   ${BORINGSSL_ROOT}src/crypto/poly1305/poly1305_vec.c
   ${BORINGSSL_ROOT}src/crypto/pool/pool.c
   ${BORINGSSL_ROOT}src/crypto/rand_extra/deterministic.c
+  ${BORINGSSL_ROOT}src/crypto/rand_extra/fork_detect.c
   ${BORINGSSL_ROOT}src/crypto/rand_extra/forkunsafe.c
   ${BORINGSSL_ROOT}src/crypto/rand_extra/getentropy.c
   ${BORINGSSL_ROOT}src/crypto/rand_extra/ios.c
   ${BORINGSSL_ROOT}src/crypto/rand_extra/passive.c
   ${BORINGSSL_ROOT}src/crypto/rand_extra/rand_extra.c
   ${BORINGSSL_ROOT}src/crypto/rand_extra/trusty.c
+  ${BORINGSSL_ROOT}src/crypto/rand_extra/urandom.c
   ${BORINGSSL_ROOT}src/crypto/rand_extra/windows.c
   ${BORINGSSL_ROOT}src/crypto/rc4/rc4.c
   ${BORINGSSL_ROOT}src/crypto/refcount.c
   ${BORINGSSL_ROOT}src/crypto/rsa_extra/rsa_asn1.c
   ${BORINGSSL_ROOT}src/crypto/rsa_extra/rsa_crypt.c
+  ${BORINGSSL_ROOT}src/crypto/rsa_extra/rsa_extra.c
   ${BORINGSSL_ROOT}src/crypto/rsa_extra/rsa_print.c
+  ${BORINGSSL_ROOT}src/crypto/sha/sha1.c
+  ${BORINGSSL_ROOT}src/crypto/sha/sha256.c
+  ${BORINGSSL_ROOT}src/crypto/sha/sha512.c
   ${BORINGSSL_ROOT}src/crypto/siphash/siphash.c
-  ${BORINGSSL_ROOT}src/crypto/spx/address.c
-  ${BORINGSSL_ROOT}src/crypto/spx/fors.c
-  ${BORINGSSL_ROOT}src/crypto/spx/merkle.c
+  ${BORINGSSL_ROOT}src/crypto/slhdsa/fors.c
+  ${BORINGSSL_ROOT}src/crypto/slhdsa/merkle.c
+  ${BORINGSSL_ROOT}src/crypto/slhdsa/slhdsa.c
+  ${BORINGSSL_ROOT}src/crypto/slhdsa/thash.c
+  ${BORINGSSL_ROOT}src/crypto/slhdsa/wots.c
   ${BORINGSSL_ROOT}src/crypto/spx/spx.c
+  ${BORINGSSL_ROOT}src/crypto/spx/spx_address.c
+  ${BORINGSSL_ROOT}src/crypto/spx/spx_fors.c
+  ${BORINGSSL_ROOT}src/crypto/spx/spx_merkle.c
+  ${BORINGSSL_ROOT}src/crypto/spx/spx_thash.c
   ${BORINGSSL_ROOT}src/crypto/spx/spx_util.c
-  ${BORINGSSL_ROOT}src/crypto/spx/thash.c
-  ${BORINGSSL_ROOT}src/crypto/spx/wots.c
+  ${BORINGSSL_ROOT}src/crypto/spx/spx_wots.c
   ${BORINGSSL_ROOT}src/crypto/stack/stack.c
   ${BORINGSSL_ROOT}src/crypto/thread.c
   ${BORINGSSL_ROOT}src/crypto/thread_none.c
@@ -298,10 +313,6 @@ set(crypto_sources_asm
   ${BORINGSSL_ROOT}src/gen/bcm/ghashv8-armv8-apple.S
   ${BORINGSSL_ROOT}src/gen/bcm/ghashv8-armv8-linux.S
   ${BORINGSSL_ROOT}src/gen/bcm/ghashv8-armv8-win.S
-  ${BORINGSSL_ROOT}src/gen/bcm/md5-586-apple.S
-  ${BORINGSSL_ROOT}src/gen/bcm/md5-586-linux.S
-  ${BORINGSSL_ROOT}src/gen/bcm/md5-x86_64-apple.S
-  ${BORINGSSL_ROOT}src/gen/bcm/md5-x86_64-linux.S
   ${BORINGSSL_ROOT}src/gen/bcm/p256-armv8-asm-apple.S
   ${BORINGSSL_ROOT}src/gen/bcm/p256-armv8-asm-linux.S
   ${BORINGSSL_ROOT}src/gen/bcm/p256-armv8-asm-win.S
@@ -369,6 +380,10 @@ set(crypto_sources_asm
   ${BORINGSSL_ROOT}src/gen/crypto/chacha20_poly1305_armv8-win.S
   ${BORINGSSL_ROOT}src/gen/crypto/chacha20_poly1305_x86_64-apple.S
   ${BORINGSSL_ROOT}src/gen/crypto/chacha20_poly1305_x86_64-linux.S
+  ${BORINGSSL_ROOT}src/gen/crypto/md5-586-apple.S
+  ${BORINGSSL_ROOT}src/gen/crypto/md5-586-linux.S
+  ${BORINGSSL_ROOT}src/gen/crypto/md5-x86_64-apple.S
+  ${BORINGSSL_ROOT}src/gen/crypto/md5-x86_64-linux.S
   ${BORINGSSL_ROOT}src/gen/test_support/trampoline-armv4-linux.S
   ${BORINGSSL_ROOT}src/gen/test_support/trampoline-armv8-apple.S
   ${BORINGSSL_ROOT}src/gen/test_support/trampoline-armv8-linux.S
@@ -392,8 +407,6 @@ set(crypto_sources_nasm
   ${BORINGSSL_ROOT}src/gen/bcm/ghash-ssse3-x86_64-win.asm
   ${BORINGSSL_ROOT}src/gen/bcm/ghash-x86-win.asm
   ${BORINGSSL_ROOT}src/gen/bcm/ghash-x86_64-win.asm
-  ${BORINGSSL_ROOT}src/gen/bcm/md5-586-win.asm
-  ${BORINGSSL_ROOT}src/gen/bcm/md5-x86_64-win.asm
   ${BORINGSSL_ROOT}src/gen/bcm/p256-x86_64-asm-win.asm
   ${BORINGSSL_ROOT}src/gen/bcm/p256_beeu-x86_64-asm-win.asm
   ${BORINGSSL_ROOT}src/gen/bcm/rdrand-x86_64-win.asm
@@ -413,6 +426,8 @@ set(crypto_sources_nasm
   ${BORINGSSL_ROOT}src/gen/crypto/chacha-x86-win.asm
   ${BORINGSSL_ROOT}src/gen/crypto/chacha-x86_64-win.asm
   ${BORINGSSL_ROOT}src/gen/crypto/chacha20_poly1305_x86_64-win.asm
+  ${BORINGSSL_ROOT}src/gen/crypto/md5-586-win.asm
+  ${BORINGSSL_ROOT}src/gen/crypto/md5-x86_64-win.asm
   ${BORINGSSL_ROOT}src/gen/test_support/trampoline-x86-win.asm
   ${BORINGSSL_ROOT}src/gen/test_support/trampoline-x86_64-win.asm
 )
@@ -521,10 +536,8 @@ set(crypto_test_sources
   ${BORINGSSL_ROOT}src/crypto/fipsmodule/ec/p256_test.cc
   ${BORINGSSL_ROOT}src/crypto/fipsmodule/ecdsa/ecdsa_test.cc
   ${BORINGSSL_ROOT}src/crypto/fipsmodule/hkdf/hkdf_test.cc
-  ${BORINGSSL_ROOT}src/crypto/fipsmodule/md5/md5_test.cc
   ${BORINGSSL_ROOT}src/crypto/fipsmodule/modes/gcm_test.cc
   ${BORINGSSL_ROOT}src/crypto/fipsmodule/rand/ctrdrbg_test.cc
-  ${BORINGSSL_ROOT}src/crypto/fipsmodule/rand/fork_detect_test.cc
   ${BORINGSSL_ROOT}src/crypto/fipsmodule/service_indicator/service_indicator_test.cc
   ${BORINGSSL_ROOT}src/crypto/fipsmodule/sha/sha_test.cc
   ${BORINGSSL_ROOT}src/crypto/hmac_extra/hmac_test.cc
@@ -534,6 +547,9 @@ set(crypto_test_sources
   ${BORINGSSL_ROOT}src/crypto/keccak/keccak_test.cc
   ${BORINGSSL_ROOT}src/crypto/kyber/kyber_test.cc
   ${BORINGSSL_ROOT}src/crypto/lhash/lhash_test.cc
+  ${BORINGSSL_ROOT}src/crypto/md5/md5_test.cc
+  ${BORINGSSL_ROOT}src/crypto/mldsa/mldsa_test.cc
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem_test.cc
   ${BORINGSSL_ROOT}src/crypto/obj/obj_test.cc
   ${BORINGSSL_ROOT}src/crypto/pem/pem_test.cc
   ${BORINGSSL_ROOT}src/crypto/pkcs7/pkcs7_test.cc
@@ -541,12 +557,14 @@ set(crypto_test_sources
   ${BORINGSSL_ROOT}src/crypto/pkcs8/pkcs8_test.cc
   ${BORINGSSL_ROOT}src/crypto/poly1305/poly1305_test.cc
   ${BORINGSSL_ROOT}src/crypto/pool/pool_test.cc
+  ${BORINGSSL_ROOT}src/crypto/rand_extra/fork_detect_test.cc
   ${BORINGSSL_ROOT}src/crypto/rand_extra/getentropy_test.cc
   ${BORINGSSL_ROOT}src/crypto/rand_extra/rand_test.cc
   ${BORINGSSL_ROOT}src/crypto/refcount_test.cc
   ${BORINGSSL_ROOT}src/crypto/rsa_extra/rsa_test.cc
   ${BORINGSSL_ROOT}src/crypto/self_test.cc
   ${BORINGSSL_ROOT}src/crypto/siphash/siphash_test.cc
+  ${BORINGSSL_ROOT}src/crypto/slhdsa/slhdsa_test.cc
   ${BORINGSSL_ROOT}src/crypto/spx/spx_test.cc
   ${BORINGSSL_ROOT}src/crypto/stack/stack_test.cc
   ${BORINGSSL_ROOT}src/crypto/test/gtest_main.cc
@@ -622,6 +640,18 @@ set(crypto_test_data
   ${BORINGSSL_ROOT}src/crypto/hpke/hpke_test_vectors.txt
   ${BORINGSSL_ROOT}src/crypto/keccak/keccak_tests.txt
   ${BORINGSSL_ROOT}src/crypto/kyber/kyber_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mldsa/mldsa_nist_keygen_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mldsa/mldsa_nist_siggen_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem1024_decap_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem1024_encap_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem1024_keygen_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem1024_nist_decap_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem1024_nist_keygen_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem768_decap_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem768_encap_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem768_keygen_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem768_nist_decap_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/mlkem/mlkem768_nist_keygen_tests.txt
   ${BORINGSSL_ROOT}src/crypto/pkcs8/test/bad1.p12
   ${BORINGSSL_ROOT}src/crypto/pkcs8/test/bad2.p12
   ${BORINGSSL_ROOT}src/crypto/pkcs8/test/bad3.p12
@@ -638,6 +668,9 @@ set(crypto_test_data
   ${BORINGSSL_ROOT}src/crypto/pkcs8/test/windows.p12
   ${BORINGSSL_ROOT}src/crypto/poly1305/poly1305_tests.txt
   ${BORINGSSL_ROOT}src/crypto/siphash/siphash_tests.txt
+  ${BORINGSSL_ROOT}src/crypto/slhdsa/slhdsa_keygen.txt
+  ${BORINGSSL_ROOT}src/crypto/slhdsa/slhdsa_siggen.txt
+  ${BORINGSSL_ROOT}src/crypto/slhdsa/slhdsa_sigver.txt
   ${BORINGSSL_ROOT}src/crypto/spx/spx_tests.txt
   ${BORINGSSL_ROOT}src/crypto/spx/spx_tests_deterministic.txt
   ${BORINGSSL_ROOT}src/crypto/x509/test/basic_constraints_ca.pem
@@ -756,6 +789,8 @@ set(crypto_test_data
   ${BORINGSSL_ROOT}src/third_party/wycheproof_testvectors/hmac_sha512_test.txt
   ${BORINGSSL_ROOT}src/third_party/wycheproof_testvectors/kw_test.txt
   ${BORINGSSL_ROOT}src/third_party/wycheproof_testvectors/kwp_test.txt
+  ${BORINGSSL_ROOT}src/third_party/wycheproof_testvectors/mldsa_65_standard_sign_test.txt
+  ${BORINGSSL_ROOT}src/third_party/wycheproof_testvectors/mldsa_65_standard_verify_test.txt
   ${BORINGSSL_ROOT}src/third_party/wycheproof_testvectors/primality_test.txt
   ${BORINGSSL_ROOT}src/third_party/wycheproof_testvectors/rsa_oaep_2048_sha1_mgf1sha1_test.txt
   ${BORINGSSL_ROOT}src/third_party/wycheproof_testvectors/rsa_oaep_2048_sha224_mgf1sha1_test.txt
