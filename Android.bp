@@ -122,8 +122,6 @@ cc_defaults {
             ldflags: ["-Wl,-Bsymbolic"],
         },
     },
-
-    stl: "none",
 }
 
 // Boring Crypto Module object file.
@@ -383,6 +381,9 @@ cc_library_static {
     min_sdk_version: "29",
     apex_available: [
         "//apex_available:platform",
+        "com.android.art",
+        "com.android.art.debug",
+        "com.android.art.testing",
         "com.android.adservices",
         "com.android.extservices",
         "com.android.neuralnetworks",
@@ -427,26 +428,9 @@ cc_library_static {
         "libcrypto_defaults",
         "boringssl_defaults",
     ],
-    srcs: [
-        "src/crypto/cpu_*.c",
-        "src/crypto/crypto.c",
-        "src/crypto/err/err.c",
-        "src/crypto/fipsmodule/bn/*.c",
-        "src/crypto/fipsmodule/bn/asm/*.c",
-        "src/crypto/fipsmodule/rand/*.c",
-        "src/crypto/fipsmodule/sha/sha1.c",
-        "src/crypto/mem.c",
-        "src/crypto/stack/stack.c",
-        "src/crypto/thread_pthread.c",
-        "src/gen/crypto/err_data.c",
-    ],
-    target: {
-        linux: {
-            srcs: [
-                "src/gen/bcm/*-linux.S",
-            ],
-        },
-    },
+    // FIXME: Just merge this into libcrypto_static. This is just for
+    // presubmits.
+    static_libs: ["libcrypto_static"],
     visibility: [
         "//art:__subpackages__",
         "//libcore:__subpackages__",
