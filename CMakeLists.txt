@@ -14,7 +14,7 @@
 
 # This file is created by generate_build_files.py. Do not edit manually.
 
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.16)
 
 project(BoringSSL LANGUAGES C CXX)
 
@@ -127,10 +127,6 @@ set(
   src/gen/bcm/ghashv8-armv8-apple.S
   src/gen/bcm/ghashv8-armv8-linux.S
   src/gen/bcm/ghashv8-armv8-win.S
-  src/gen/bcm/md5-586-apple.S
-  src/gen/bcm/md5-586-linux.S
-  src/gen/bcm/md5-x86_64-apple.S
-  src/gen/bcm/md5-x86_64-linux.S
   src/gen/bcm/p256-armv8-asm-apple.S
   src/gen/bcm/p256-armv8-asm-linux.S
   src/gen/bcm/p256-armv8-asm-win.S
@@ -198,6 +194,10 @@ set(
   src/gen/crypto/chacha20_poly1305_armv8-win.S
   src/gen/crypto/chacha20_poly1305_x86_64-apple.S
   src/gen/crypto/chacha20_poly1305_x86_64-linux.S
+  src/gen/crypto/md5-586-apple.S
+  src/gen/crypto/md5-586-linux.S
+  src/gen/crypto/md5-x86_64-apple.S
+  src/gen/crypto/md5-x86_64-linux.S
   src/gen/test_support/trampoline-armv4-linux.S
   src/gen/test_support/trampoline-armv8-apple.S
   src/gen/test_support/trampoline-armv8-linux.S
@@ -224,8 +224,6 @@ set(
   src/gen/bcm/ghash-ssse3-x86_64-win.asm
   src/gen/bcm/ghash-x86-win.asm
   src/gen/bcm/ghash-x86_64-win.asm
-  src/gen/bcm/md5-586-win.asm
-  src/gen/bcm/md5-x86_64-win.asm
   src/gen/bcm/p256-x86_64-asm-win.asm
   src/gen/bcm/p256_beeu-x86_64-asm-win.asm
   src/gen/bcm/rdrand-x86_64-win.asm
@@ -245,6 +243,8 @@ set(
   src/gen/crypto/chacha-x86-win.asm
   src/gen/crypto/chacha-x86_64-win.asm
   src/gen/crypto/chacha20_poly1305_x86_64-win.asm
+  src/gen/crypto/md5-586-win.asm
+  src/gen/crypto/md5-x86_64-win.asm
   src/gen/test_support/trampoline-x86-win.asm
   src/gen/test_support/trampoline-x86_64-win.asm
 )
@@ -375,7 +375,11 @@ add_library(
   src/crypto/keccak/keccak.c
   src/crypto/kyber/kyber.c
   src/crypto/lhash/lhash.c
+  src/crypto/md4/md4.c
+  src/crypto/md5/md5.c
   src/crypto/mem.c
+  src/crypto/mldsa/mldsa.c
+  src/crypto/mlkem/mlkem.cc
   src/crypto/obj/obj.c
   src/crypto/obj/obj_xref.c
   src/crypto/pem/pem_all.c
@@ -396,26 +400,37 @@ add_library(
   src/crypto/poly1305/poly1305_vec.c
   src/crypto/pool/pool.c
   src/crypto/rand_extra/deterministic.c
+  src/crypto/rand_extra/fork_detect.c
   src/crypto/rand_extra/forkunsafe.c
   src/crypto/rand_extra/getentropy.c
   src/crypto/rand_extra/ios.c
   src/crypto/rand_extra/passive.c
   src/crypto/rand_extra/rand_extra.c
   src/crypto/rand_extra/trusty.c
+  src/crypto/rand_extra/urandom.c
   src/crypto/rand_extra/windows.c
   src/crypto/rc4/rc4.c
   src/crypto/refcount.c
   src/crypto/rsa_extra/rsa_asn1.c
   src/crypto/rsa_extra/rsa_crypt.c
+  src/crypto/rsa_extra/rsa_extra.c
   src/crypto/rsa_extra/rsa_print.c
+  src/crypto/sha/sha1.c
+  src/crypto/sha/sha256.c
+  src/crypto/sha/sha512.c
   src/crypto/siphash/siphash.c
-  src/crypto/spx/address.c
-  src/crypto/spx/fors.c
-  src/crypto/spx/merkle.c
+  src/crypto/slhdsa/fors.c
+  src/crypto/slhdsa/merkle.c
+  src/crypto/slhdsa/slhdsa.c
+  src/crypto/slhdsa/thash.c
+  src/crypto/slhdsa/wots.c
   src/crypto/spx/spx.c
+  src/crypto/spx/spx_address.c
+  src/crypto/spx/spx_fors.c
+  src/crypto/spx/spx_merkle.c
+  src/crypto/spx/spx_thash.c
   src/crypto/spx/spx_util.c
-  src/crypto/spx/thash.c
-  src/crypto/spx/wots.c
+  src/crypto/spx/spx_wots.c
   src/crypto/stack/stack.c
   src/crypto/thread.c
   src/crypto/thread_none.c
