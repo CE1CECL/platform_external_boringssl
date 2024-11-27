@@ -122,6 +122,24 @@
       "parentUuid": "266acf85_fafdff5e",
       "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ff6863_a5715fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2024-11-27T00:05:07Z",
+      "side": 1,
+      "message": "Turning out to be a burden has alas now happened. Due to a mess of reasons around how BoringSSL\u0027s build needs to work for FIPS, and Bazel\u0027s limitations, current BoringSSL does not actually support building the BCM fragments individually.\n\nReiterating what Adam said, our usual answer here is to let the static linker drop stuff. See also go/boringssl-on-new-platform#heading\u003dh.inld0ex7iob5, where this policy was documented.\n\nCan this be switched to building the whole thing and then letting the static linker figure it out? If you build with `-ffunction-sections` and `-fdata-sections`, it *should* result in the same amount of code in the end.",
+      "parentUuid": "cca8b74d_a193e625",
+      "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
