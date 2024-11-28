@@ -158,6 +158,24 @@
       "parentUuid": "a3ff6863_a5715fcb",
       "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2645181_507f90bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2024-11-28T12:04:30Z",
+      "side": 1,
+      "message": "The reason is a few comments back in this thread - avoiding accidental dependencies on algorithms that are covered by FIPS. We could flip it around - instead of including only the sources that are needed we exclude the ones that could be problematic. Would that help? Are there BCM fragments that are covered by FIPS?",
+      "parentUuid": "3dae63cc_ec78a2c7",
+      "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
