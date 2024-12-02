@@ -176,6 +176,24 @@
       "parentUuid": "3dae63cc_ec78a2c7",
       "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62a9a31_089f2fa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2024-12-02T18:10:18Z",
+      "side": 1,
+      "message": "BCM is the FIPS module, so yes. If you\u0027re calling into SHA-1, you\u0027re calling into code that lives in the FIPS module. Whether SHA-1 needs to stay in there, I\u0027m not sure, but either way our policy is that we do not allow subsetting the library.\n\nWanting to avoid accidental dependencies on such algorithms sounds odd to me. If you don\u0027t care about FIPS in this context, you don\u0027t care about FIPS in this context, whether your non-FIPS code is happens to be outputting the SHA-1 or SHA-256 (or SHA-256 with all bits inverted) of some input.\n\nIf you are concerned about minimizing dependencies, you could introduce a wrapper library in your target that calls just the functions you care about, and limit yourself to only calling code in those wrappers.",
+      "parentUuid": "b2645181_507f90bf",
+      "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
