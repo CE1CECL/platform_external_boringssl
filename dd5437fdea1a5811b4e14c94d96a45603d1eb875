@@ -194,6 +194,24 @@
       "parentUuid": "b2645181_507f90bf",
       "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cc0dd0_65caf28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2024-12-03T13:48:06Z",
+      "side": 1,
+      "message": "Oops, I forgot to send my last draft message :/\n\nI understand where Martin is coming from - an abundance of caution, but it seems unlikely we\u0027re going to accidentally make it need to care about FIPS as apart from a few low level things (like file fingerprinting) it can use algorithms in external providers such as Conscrypt.\n\nThat said, a wrapper library would probably mitigate that (small) risk at the cost of an extra build step.",
+      "parentUuid": "d62a9a31_089f2fa3",
+      "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
