@@ -212,6 +212,24 @@
       "parentUuid": "d62a9a31_089f2fa3",
       "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642ac2fa_fc78949d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2024-12-03T20:52:38Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s worth a wrapper, so I\u0027ll just go with some comments. I\u0027ll send out http://r.android.com/q/topic:%22libcrypto-static-b340868296%22 when I\u0027ve verified that it doesn\u0027t regress on size.",
+      "parentUuid": "40cc0dd0_65caf28a",
+      "revId": "dd5437fdea1a5811b4e14c94d96a45603d1eb875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
