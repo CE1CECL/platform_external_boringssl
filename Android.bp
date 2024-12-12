@@ -58,6 +58,7 @@ cc_defaults {
     cppflags: [
         "-Wall",
         "-Werror",
+        "-std=c++17",
     ],
 
     // Build BoringSSL and its tests against the same STL.
@@ -122,8 +123,7 @@ cc_defaults {
             ldflags: ["-Wl,-Bsymbolic"],
         },
     },
-
-    stl: "none",
+    stl: "libc++_static",
 }
 
 // Boring Crypto Module object file.
@@ -727,7 +727,7 @@ cc_binary {
         "libcrypto",
     ],
     srcs: [
-        "src/util/fipstools/test_fips.c",
+        "src/util/fipstools/test_fips.cc",
     ],
     required: [
         "adb",
