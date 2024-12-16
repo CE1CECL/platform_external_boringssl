@@ -875,7 +875,7 @@ rust_defaults {
     product_available: true,
 }
 
-rust_library {
+rust_library_rlib {
     name: "libbssl_sys",
     defaults: ["libbssl_sys_defaults"],
     whole_static_libs: [
@@ -934,6 +934,7 @@ rust_defaults {
     name: "libbssl_crypto_defaults",
     crate_name: "bssl_crypto",
     visibility: ["//visibility:public"],
+    features: ["std"],
     srcs: ["src/rust/bssl-crypto/src/lib.rs"],
     rustlibs: ["libbssl_sys"],
 }
