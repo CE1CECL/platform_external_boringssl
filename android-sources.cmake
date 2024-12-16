@@ -179,6 +179,7 @@ set(crypto_sources
   ${BORINGSSL_ROOT}src/crypto/slhdsa/slhdsa.cc
   ${BORINGSSL_ROOT}src/crypto/slhdsa/thash.cc
   ${BORINGSSL_ROOT}src/crypto/slhdsa/wots.cc
+  ${BORINGSSL_ROOT}src/crypto/spake2plus/spake2plus.cc
   ${BORINGSSL_ROOT}src/crypto/stack/stack.cc
   ${BORINGSSL_ROOT}src/crypto/thread.cc
   ${BORINGSSL_ROOT}src/crypto/thread_none.cc
