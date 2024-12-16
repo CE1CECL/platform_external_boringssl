@@ -424,6 +424,7 @@ set(
   crypto/slhdsa/slhdsa.cc
   crypto/slhdsa/thash.cc
   crypto/slhdsa/wots.cc
+  crypto/spake2plus/spake2plus.cc
   crypto/stack/stack.cc
   crypto/thread.cc
   crypto/thread_none.cc
@@ -658,6 +659,7 @@ set(
   crypto/slhdsa/params.h
   crypto/slhdsa/thash.h
   crypto/slhdsa/wots.h
+  crypto/spake2plus/internal.h
   crypto/trust_token/internal.h
   crypto/x509/ext_dat.h
   crypto/x509/internal.h
