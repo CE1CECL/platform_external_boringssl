@@ -177,6 +177,7 @@ crypto_sources := \
   src/crypto/slhdsa/slhdsa.cc\
   src/crypto/slhdsa/thash.cc\
   src/crypto/slhdsa/wots.cc\
+  src/crypto/spake2plus/spake2plus.cc\
   src/crypto/stack/stack.cc\
   src/crypto/thread.cc\
   src/crypto/thread_none.cc\
