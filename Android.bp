@@ -62,6 +62,9 @@ cc_defaults {
 
     // Build BoringSSL and its tests against the same STL.
     stl: "libc++_static",
+
+    // TODO: remove this when we have a new enough clang (http://b/383160942).
+    c_std: "gnu17",
 }
 
 cc_defaults {
@@ -124,6 +127,9 @@ cc_defaults {
     },
 
     stl: "none",
+
+    // TODO: remove this when we have a new enough clang (http://b/383160942).
+    c_std: "gnu17",
 }
 
 // Boring Crypto Module object file.
