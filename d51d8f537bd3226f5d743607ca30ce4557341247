@@ -69,6 +69,24 @@
       "parentUuid": "7ccccb3b_ce0f70cd",
       "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b67dbe_2e65ed27",
+        "filename": "rules.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000205
+      },
+      "writtenOn": "2024-12-19T19:52:20Z",
+      "side": 1,
+      "message": "Yes, size is a concern, but we also use boringssl in envrionments where we might not have a working C++ runtime. We had a project that used C++ in the kernel in the past, but that ended up needing to switch the entire C library form the lk c library to musl. Since that code it not used on every target though some targets sill use the lk c library.",
+      "parentUuid": "34ed64a7_1b345858",
+      "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
