@@ -105,6 +105,24 @@
       "parentUuid": "c7b67dbe_2e65ed27",
       "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab91f70c_8104a958",
+        "filename": "rules.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000205
+      },
+      "writtenOn": "2024-12-19T20:33:39Z",
+      "side": 1,
+      "message": "I don\u0027t think we have tried to use STL in the kernel before. I don\u0027t know how much work it will be to enable this.",
+      "parentUuid": "36e91c42_e6cdddd4",
+      "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
