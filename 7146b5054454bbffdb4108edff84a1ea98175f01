@@ -16,6 +16,24 @@
       "message": "FYI, depending on what happens first, the next update to BoringSSL can also remove this since we\u0027ll have switched our internals to C++. (Though switching the default C version when your compiler is known to introduce a regression to a core construct like `alignas` is certainly a strategy. 😄)",
       "revId": "7146b5054454bbffdb4108edff84a1ea98175f01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5eacb09_09510557",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2024-12-19T14:37:39Z",
+      "side": 1,
+      "message": "Noted.",
+      "parentUuid": "4dd48628_6e90e224",
+      "revId": "7146b5054454bbffdb4108edff84a1ea98175f01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
