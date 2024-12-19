@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71acda0e_440bb061",
+        "filename": "rules.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2024-12-19T06:57:52Z",
+      "side": 1,
+      "message": "This should really just be `MODULE_COMPILEFLAGS`, that should cover both languages.",
+      "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
