@@ -87,6 +87,24 @@
       "parentUuid": "34ed64a7_1b345858",
       "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e91c42_e6cdddd4",
+        "filename": "rules.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2024-12-19T20:20:35Z",
+      "side": 1,
+      "message": "Hmm, why can\u0027t you link libc++abi in there? Presumably you\u0027re getting an STL implementation from somewhere.\n\nTo make sure we\u0027re talking about the same things, when we say that libcrypto doesn\u0027t have a C++ runtime dependency, we mean that it won\u0027t depend on symbols provided by the C++ runtime. We will still use things from the STL. You can\u0027t really use C++ without the STL. It\u0027s just that much of the STL is header-only. (At least if you don\u0027t care about safety. The safe interfaces often end up requiring a couple symbols from the runtime just so they can abort. But, as a security-critical library, we obviously care about safety.)",
+      "parentUuid": "c7b67dbe_2e65ed27",
+      "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
