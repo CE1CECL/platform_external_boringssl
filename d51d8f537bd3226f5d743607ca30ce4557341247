@@ -16,6 +16,23 @@
       "message": "This should really just be `MODULE_COMPILEFLAGS`, that should cover both languages.",
       "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13424e6_a1d10550",
+        "filename": "rules.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2024-12-19T06:59:23Z",
+      "side": 1,
+      "message": "Probably also needs `MODULE_LIBRARY_DEPS +\u003d trusty/user/base/lib/libstdc++-trusty`",
+      "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
