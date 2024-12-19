@@ -51,6 +51,24 @@
       "parentUuid": "a13424e6_a1d10550",
       "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ed64a7_1b345858",
+        "filename": "rules.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2024-12-19T19:14:15Z",
+      "side": 1,
+      "message": "For now, we don\u0027t use the C++ runtime, but we may change that in the future, as we use C++ more to make our code safer and easier to maintain. We\u0027ve learned from doing this in libssl that using C++ without its runtime is too limiting and pretty much pointless. For example, `virtual void Foo() \u003d 0;` actually carries a runtime dependency.\n\nSo it would be better to get ahead of this and understand the _actual_ concerns here. To that end, what is the _actual_ concern about pulling in the C++ runtime? It sounds like it is size?\n\nI don\u0027t think we would accept a data-less size concern as a reason to keep the runtime dep out. If you statically link it, the linker will drop all but the symbols that actually are used, and those will be quite minimal. For example, the pure virtual thing just imports a way to call abort.",
+      "parentUuid": "7ccccb3b_ce0f70cd",
+      "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
