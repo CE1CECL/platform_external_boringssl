@@ -16,6 +16,24 @@
       "message": "Does this need to change? If -D__STDC_NO_ATOMICS__ only affects C code, MODULE_CFLAGS should be fine.",
       "revId": "2906fdaa491e25bbb6a81cf03522ce9d455ceef0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8973007f_8843f9b1",
+        "filename": "rules.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2024-12-20T23:21:40Z",
+      "side": 1,
+      "message": "There might be C++ code that includes `stdatomic.h`.",
+      "parentUuid": "2356bb51_baeeca5c",
+      "revId": "2906fdaa491e25bbb6a81cf03522ce9d455ceef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
