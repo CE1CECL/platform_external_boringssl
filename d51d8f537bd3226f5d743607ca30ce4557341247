@@ -123,6 +123,24 @@
       "parentUuid": "36e91c42_e6cdddd4",
       "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638f6414_88ecb3bf",
+        "filename": "rules.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2024-12-20T00:04:22Z",
+      "side": 1,
+      "message": "We added it for binder, but it\u0027s a different dependency: `trusty/kernel/lib/libcxx-trusty`.",
+      "parentUuid": "ab91f70c_8104a958",
+      "revId": "d51d8f537bd3226f5d743607ca30ce4557341247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
