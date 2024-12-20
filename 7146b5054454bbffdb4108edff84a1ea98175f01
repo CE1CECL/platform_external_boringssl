@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6266db4b_cb734903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-12-20T16:53:40Z",
+      "side": 1,
+      "message": "we discussed this further, and the llvm team are going to respin the current clang with the alignas bugfix...",
+      "revId": "7146b5054454bbffdb4108edff84a1ea98175f01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4dd48628_6e90e224",
