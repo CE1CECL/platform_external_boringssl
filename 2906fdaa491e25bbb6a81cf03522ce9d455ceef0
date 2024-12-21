@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dffb743_80dc238b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2024-12-21T04:23:46Z",
+      "side": 1,
+      "message": "(I do not have CR+2 bits. Adding Pete for that.)",
+      "revId": "2906fdaa491e25bbb6a81cf03522ce9d455ceef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2356bb51_baeeca5c",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "There might be C++ code that includes `stdatomic.h`.",
       "parentUuid": "2356bb51_baeeca5c",
+      "revId": "2906fdaa491e25bbb6a81cf03522ce9d455ceef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134f8577_d37b3a4c",
+        "filename": "rules.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2024-12-21T04:23:46Z",
+      "side": 1,
+      "message": "There is not. The C++ BoringSSL does not look at `__STDC_NO_ATOMICS__` at all. (IIRC, `\u003cstdatomic.h\u003e` is not compatible with C++ until C++20.)\n\nThis also shouldn\u0027t be needed after https://boringssl-review.googlesource.com/c/boringssl/+/48565. Although, now that I think about it, it would probably be correct for Trusty to define `__STDC_NO_ATOMICS__` in C (not sure about C++) across all of Trusty. I suspect a compliant C11 implementation is expected to either provide a working `stdatomic.h` or define that macro. If Trusty doesn\u0027t provide a working one, it should add the define.\n\nBut, like I said, BoringSSL isn\u0027t sensitive to whether Trusty is compliant here.",
+      "parentUuid": "8973007f_8843f9b1",
       "revId": "2906fdaa491e25bbb6a81cf03522ce9d455ceef0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
