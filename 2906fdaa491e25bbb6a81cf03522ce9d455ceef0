@@ -69,6 +69,24 @@
       "parentUuid": "8973007f_8843f9b1",
       "revId": "2906fdaa491e25bbb6a81cf03522ce9d455ceef0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173b703c_843035b9",
+        "filename": "rules.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2024-12-21T16:59:20Z",
+      "side": 1,
+      "message": "I can change it back, would just need another round of votes and presubmit. Otherwise, it\u0027s ready to land. (I don\u0027t have submit permissions here)",
+      "parentUuid": "134f8577_d37b3a4c",
+      "revId": "2906fdaa491e25bbb6a81cf03522ce9d455ceef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
