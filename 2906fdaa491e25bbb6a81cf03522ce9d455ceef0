@@ -87,6 +87,24 @@
       "parentUuid": "134f8577_d37b3a4c",
       "revId": "2906fdaa491e25bbb6a81cf03522ce9d455ceef0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fc6d34_7dee4451",
+        "filename": "rules.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-12-22T16:10:54Z",
+      "side": 1,
+      "message": "yeah let\u0027s change it back once this CL is merged to unblock progress",
+      "parentUuid": "173b703c_843035b9",
+      "revId": "2906fdaa491e25bbb6a81cf03522ce9d455ceef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
