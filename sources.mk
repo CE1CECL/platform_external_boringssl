@@ -55,8 +55,8 @@ crypto_sources := \
   src/crypto/bio/socket.cc\
   src/crypto/bio/socket_helper.cc\
   src/crypto/blake2/blake2.cc\
-  src/crypto/bn_extra/bn_asn1.cc\
-  src/crypto/bn_extra/convert.cc\
+  src/crypto/bn/bn_asn1.cc\
+  src/crypto/bn/convert.cc\
   src/crypto/buf/buf.cc\
   src/crypto/bytestring/asn1_compat.cc\
   src/crypto/bytestring/ber.cc\
@@ -64,17 +64,17 @@ crypto_sources := \
   src/crypto/bytestring/cbs.cc\
   src/crypto/bytestring/unicode.cc\
   src/crypto/chacha/chacha.cc\
-  src/crypto/cipher_extra/cipher_extra.cc\
-  src/crypto/cipher_extra/derive_key.cc\
-  src/crypto/cipher_extra/e_aesctrhmac.cc\
-  src/crypto/cipher_extra/e_aesgcmsiv.cc\
-  src/crypto/cipher_extra/e_chacha20poly1305.cc\
-  src/crypto/cipher_extra/e_des.cc\
-  src/crypto/cipher_extra/e_null.cc\
-  src/crypto/cipher_extra/e_rc2.cc\
-  src/crypto/cipher_extra/e_rc4.cc\
-  src/crypto/cipher_extra/e_tls.cc\
-  src/crypto/cipher_extra/tls_cbc.cc\
+  src/crypto/cipher/derive_key.cc\
+  src/crypto/cipher/e_aesctrhmac.cc\
+  src/crypto/cipher/e_aesgcmsiv.cc\
+  src/crypto/cipher/e_chacha20poly1305.cc\
+  src/crypto/cipher/e_des.cc\
+  src/crypto/cipher/e_null.cc\
+  src/crypto/cipher/e_rc2.cc\
+  src/crypto/cipher/e_rc4.cc\
+  src/crypto/cipher/e_tls.cc\
+  src/crypto/cipher/get_cipher.cc\
+  src/crypto/cipher/tls_cbc.cc\
   src/crypto/conf/conf.cc\
   src/crypto/cpu_aarch64_apple.cc\
   src/crypto/cpu_aarch64_fuchsia.cc\
@@ -90,16 +90,16 @@ crypto_sources := \
   src/crypto/curve25519/curve25519_64_adx.cc\
   src/crypto/curve25519/spake25519.cc\
   src/crypto/des/des.cc\
-  src/crypto/dh_extra/dh_asn1.cc\
-  src/crypto/dh_extra/params.cc\
-  src/crypto/digest_extra/digest_extra.cc\
+  src/crypto/dh/dh_asn1.cc\
+  src/crypto/dh/params.cc\
+  src/crypto/digest/digest_extra.cc\
   src/crypto/dsa/dsa.cc\
   src/crypto/dsa/dsa_asn1.cc\
-  src/crypto/ec_extra/ec_asn1.cc\
-  src/crypto/ec_extra/ec_derive.cc\
-  src/crypto/ec_extra/hash_to_curve.cc\
-  src/crypto/ecdh_extra/ecdh_extra.cc\
-  src/crypto/ecdsa_extra/ecdsa_asn1.cc\
+  src/crypto/ec/ec_asn1.cc\
+  src/crypto/ec/ec_derive.cc\
+  src/crypto/ec/hash_to_curve.cc\
+  src/crypto/ecdh/ecdh.cc\
+  src/crypto/ecdsa/ecdsa_asn1.cc\
   src/crypto/engine/engine.cc\
   src/crypto/err/err.cc\
   src/crypto/evp/evp.cc\
@@ -152,27 +152,28 @@ crypto_sources := \
   src/crypto/poly1305/poly1305_arm.cc\
   src/crypto/poly1305/poly1305_vec.cc\
   src/crypto/pool/pool.cc\
-  src/crypto/rand_extra/deterministic.cc\
-  src/crypto/rand_extra/fork_detect.cc\
-  src/crypto/rand_extra/forkunsafe.cc\
-  src/crypto/rand_extra/getentropy.cc\
-  src/crypto/rand_extra/ios.cc\
-  src/crypto/rand_extra/passive.cc\
-  src/crypto/rand_extra/rand_extra.cc\
-  src/crypto/rand_extra/trusty.cc\
-  src/crypto/rand_extra/urandom.cc\
-  src/crypto/rand_extra/windows.cc\
+  src/crypto/rand/deterministic.cc\
+  src/crypto/rand/fork_detect.cc\
+  src/crypto/rand/forkunsafe.cc\
+  src/crypto/rand/getentropy.cc\
+  src/crypto/rand/ios.cc\
+  src/crypto/rand/passive.cc\
+  src/crypto/rand/rand.cc\
+  src/crypto/rand/trusty.cc\
+  src/crypto/rand/urandom.cc\
+  src/crypto/rand/windows.cc\
   src/crypto/rc4/rc4.cc\
   src/crypto/refcount.cc\
-  src/crypto/rsa_extra/rsa_asn1.cc\
-  src/crypto/rsa_extra/rsa_crypt.cc\
-  src/crypto/rsa_extra/rsa_extra.cc\
-  src/crypto/rsa_extra/rsa_print.cc\
+  src/crypto/rsa/rsa_asn1.cc\
+  src/crypto/rsa/rsa_crypt.cc\
+  src/crypto/rsa/rsa_extra.cc\
+  src/crypto/rsa/rsa_print.cc\
   src/crypto/sha/sha1.cc\
   src/crypto/sha/sha256.cc\
   src/crypto/sha/sha512.cc\
   src/crypto/siphash/siphash.cc\
   src/crypto/slhdsa/slhdsa.cc\
+  src/crypto/spake2plus/spake2plus.cc\
   src/crypto/stack/stack.cc\
   src/crypto/thread.cc\
   src/crypto/thread_none.cc\
@@ -259,6 +260,8 @@ crypto_sources_asm := \
   src/crypto/poly1305/poly1305_arm_asm.S\
   src/gen/bcm/aes-gcm-avx10-x86_64-apple.S\
   src/gen/bcm/aes-gcm-avx10-x86_64-linux.S\
+  src/gen/bcm/aes-gcm-avx2-x86_64-apple.S\
+  src/gen/bcm/aes-gcm-avx2-x86_64-linux.S\
   src/gen/bcm/aesni-gcm-x86_64-apple.S\
   src/gen/bcm/aesni-gcm-x86_64-linux.S\
   src/gen/bcm/aesni-x86-apple.S\

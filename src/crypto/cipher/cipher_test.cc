@@ -215,7 +215,7 @@ static void TestCipherAPI(const EVP_CIPHER *cipher, Operation op, bool padding,
   std::vector<uint8_t> result(max_out);
   if (in_place) {
     std::copy(in.begin(), in.end(), result.begin());
-    in = bssl::MakeConstSpan(result).first(in.size());
+    in = bssl::Span(result).first(in.size());
   }
 
   size_t total = 0;
@@ -315,7 +315,7 @@ static void TestLowLevelAPI(
   } else {
     result.resize(expected.size());
   }
-  bssl::Span<uint8_t> out = bssl::MakeSpan(result);
+  bssl::Span<uint8_t> out = bssl::Span(result);
   // Input and output sizes for all the low-level APIs should match.
   ASSERT_EQ(in.size(), out.size());
 
@@ -453,47 +453,39 @@ static void CipherFileTest(FileTest *t) {
 }
 
 TEST(CipherTest, TestVectors) {
-  FileTestGTest("crypto/cipher_extra/test/cipher_tests.txt", CipherFileTest);
+  FileTestGTest("crypto/cipher/test/cipher_tests.txt", CipherFileTest);
 }
 
 TEST(CipherTest, CAVP_AES_128_CBC) {
-  FileTestGTest("crypto/cipher_extra/test/nist_cavp/aes_128_cbc.txt",
-                CipherFileTest);
+  FileTestGTest("crypto/cipher/test/nist_cavp/aes_128_cbc.txt", CipherFileTest);
 }
 
 TEST(CipherTest, CAVP_AES_128_CTR) {
-  FileTestGTest("crypto/cipher_extra/test/nist_cavp/aes_128_ctr.txt",
-                CipherFileTest);
+  FileTestGTest("crypto/cipher/test/nist_cavp/aes_128_ctr.txt", CipherFileTest);
 }
 
 TEST(CipherTest, CAVP_AES_192_CBC) {
-  FileTestGTest("crypto/cipher_extra/test/nist_cavp/aes_192_cbc.txt",
-                CipherFileTest);
+  FileTestGTest("crypto/cipher/test/nist_cavp/aes_192_cbc.txt", CipherFileTest);
 }
 
 TEST(CipherTest, CAVP_AES_192_CTR) {
-  FileTestGTest("crypto/cipher_extra/test/nist_cavp/aes_192_ctr.txt",
-                CipherFileTest);
+  FileTestGTest("crypto/cipher/test/nist_cavp/aes_192_ctr.txt", CipherFileTest);
 }
 
 TEST(CipherTest, CAVP_AES_256_CBC) {
-  FileTestGTest("crypto/cipher_extra/test/nist_cavp/aes_256_cbc.txt",
-                CipherFileTest);
+  FileTestGTest("crypto/cipher/test/nist_cavp/aes_256_cbc.txt", CipherFileTest);
 }
 
 TEST(CipherTest, CAVP_AES_256_CTR) {
-  FileTestGTest("crypto/cipher_extra/test/nist_cavp/aes_256_ctr.txt",
-                CipherFileTest);
+  FileTestGTest("crypto/cipher/test/nist_cavp/aes_256_ctr.txt", CipherFileTest);
 }
 
 TEST(CipherTest, CAVP_TDES_CBC) {
-  FileTestGTest("crypto/cipher_extra/test/nist_cavp/tdes_cbc.txt",
-                CipherFileTest);
+  FileTestGTest("crypto/cipher/test/nist_cavp/tdes_cbc.txt", CipherFileTest);
 }
 
 TEST(CipherTest, CAVP_TDES_ECB) {
-  FileTestGTest("crypto/cipher_extra/test/nist_cavp/tdes_ecb.txt",
-                CipherFileTest);
+  FileTestGTest("crypto/cipher/test/nist_cavp/tdes_ecb.txt", CipherFileTest);
 }
 
 TEST(CipherTest, WycheproofAESCBC) {
@@ -733,8 +725,7 @@ TEST(CipherTest, GCMIncrementingIV) {
     uint8_t suffix[8];
     ASSERT_TRUE(EVP_CIPHER_CTX_ctrl(ctx.get(), EVP_CTRL_GCM_IV_GEN,
                                     sizeof(suffix), suffix));
-    EXPECT_EQ(Bytes(suffix),
-              Bytes(bssl::MakeConstSpan(kIV3).last(sizeof(suffix))));
+    EXPECT_EQ(Bytes(suffix), Bytes(bssl::Span(kIV3).last(sizeof(suffix))));
     ASSERT_NO_FATAL_FAILURE(expect_iv(ctx.get(), kIV3, /*enc=*/true));
 
     // A length of -1 returns the whole IV.

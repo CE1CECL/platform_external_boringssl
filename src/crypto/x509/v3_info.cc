@@ -80,8 +80,7 @@ static STACK_OF(CONF_VALUE) *i2v_AUTHORITY_INFO_ACCESS(
   const AUTHORITY_INFO_ACCESS *ainfo =
       reinterpret_cast<const AUTHORITY_INFO_ACCESS *>(ext);
   ACCESS_DESCRIPTION *desc;
-  int nlen;
-  char objtmp[80], *ntmp;
+  char objtmp[80], *name;
   CONF_VALUE *vtmp;
   STACK_OF(CONF_VALUE) *tret = ret;
 
@@ -96,16 +95,12 @@ static STACK_OF(CONF_VALUE) *i2v_AUTHORITY_INFO_ACCESS(
     tret = tmp;
     vtmp = sk_CONF_VALUE_value(tret, i);
     i2t_ASN1_OBJECT(objtmp, sizeof objtmp, desc->method);
-    nlen = strlen(objtmp) + strlen(vtmp->name) + 5;
-    ntmp = reinterpret_cast<char *>(OPENSSL_malloc(nlen));
-    if (ntmp == NULL) {
+
+    if (OPENSSL_asprintf(&name, "%s - %s", objtmp, vtmp->name) == -1) {
       goto err;
     }
-    OPENSSL_strlcpy(ntmp, objtmp, nlen);
-    OPENSSL_strlcat(ntmp, " - ", nlen);
-    OPENSSL_strlcat(ntmp, vtmp->name, nlen);
     OPENSSL_free(vtmp->name);
-    vtmp->name = ntmp;
+    vtmp->name = name;
   }
   if (ret == NULL && tret == NULL) {
     return sk_CONF_VALUE_new_null();
