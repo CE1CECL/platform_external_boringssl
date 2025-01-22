@@ -16,6 +16,24 @@
       "message": "Trusty user space enables ALLOW_FP_USE\nhttps://cs.android.com/android/platform/superproject/main/+/main:trusty/kernel/app/trusty/user-tasks.mk;l\u003d178",
       "revId": "63d7f26dd611a5c2daf7e317c015ee01264b0cc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abea99f_40e68ad3",
+        "filename": "rules.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-01-22T19:49:50Z",
+      "side": 0,
+      "message": "Oh, and the kernel wasn\u0027t using this build file anyway? Even more reasons this was a no-op, I guess.",
+      "parentUuid": "d70be0b3_77b30650",
+      "revId": "63d7f26dd611a5c2daf7e317c015ee01264b0cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
