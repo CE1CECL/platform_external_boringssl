@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70be0b3_77b30650",
+        "filename": "rules.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2025-01-22T19:47:19Z",
+      "side": 0,
+      "message": "Trusty user space enables ALLOW_FP_USE\nhttps://cs.android.com/android/platform/superproject/main/+/main:trusty/kernel/app/trusty/user-tasks.mk;l\u003d178",
+      "revId": "63d7f26dd611a5c2daf7e317c015ee01264b0cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
