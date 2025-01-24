@@ -770,6 +770,24 @@ rust_bindgen {
         "com.android.configinfrastructure",
         "com.android.virt",
     ],
+    handle_static_inline: true,
+    static_inline_library: "libbssl_sys_raw_staticfns",
+}
+
+cc_library_static {
+    name: "libbssl_sys_raw_staticfns",
+    srcs: [":libbssl_sys_raw"],
+    include_dirs: ["."],
+    local_include_dirs: ["include/"],
+    host_supported: true,
+    vendor_available: true,
+    product_available: true,
+    min_sdk_version: "29",
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.configinfrastructure",
+        "com.android.virt",
+    ],
 }
 
 rust_bindgen {
@@ -787,6 +805,18 @@ rust_bindgen {
     apex_available: [
         "com.android.virt",
     ],
+    handle_static_inline: true,
+    static_inline_library: "libbssl_sys_raw_nostd_staticfns",
+}
+
+cc_library_static {
+    name: "libbssl_sys_raw_nostd_staticfns",
+    srcs: [":libbssl_sys_raw_nostd"],
+    include_dirs: ["."],
+    local_include_dirs: ["include/"],
+    apex_available: [
+        "com.android.virt",
+    ],
 }
 
 // Encapsulate the bindgen-generated layout tests as a test target.
@@ -800,6 +830,12 @@ rust_test {
     auto_gen_config: true,
     clippy_lints: "none",
     lints: "none",
+
+    // Because the bindgen bindings are src included,
+    // we need to redeclare the staticfns dependency
+    static_libs: [
+        "libbssl_sys_raw_staticfns",
+    ],
 }
 
 // Rust's bindgen doesn't cope with macros, so this target includes C functions that
@@ -871,6 +907,12 @@ rust_defaults {
         "libcrypto",
         "libssl",
     ],
+
+    // Because the bindgen bindings are src included,
+    // we need to redeclare the staticfns dependency
+    static_libs: [
+        "libbssl_sys_raw_staticfns",
+    ],
     vendor_available: true,
     product_available: true,
 }
@@ -887,7 +929,6 @@ rust_library_rlib {
         "com.android.configinfrastructure",
         "com.android.virt",
     ],
-    cfgs: ["unsupported_inline_wrappers"],
 }
 
 rust_library_host_rlib {
@@ -896,7 +937,6 @@ rust_library_host_rlib {
     whole_static_libs: [
         "libbssl_rust_support_static",
     ],
-    cfgs: ["unsupported_inline_wrappers"],
 }
 
 genrule {
@@ -925,7 +965,11 @@ rust_library_rlib {
     whole_static_libs: [
         "libbssl_rust_support_baremetal",
     ],
-    cfgs: ["unsupported_inline_wrappers"],
+    // Because the bindgen bindings are src included,
+    // we need to redeclare the staticfns dependency
+    static_libs: [
+        "libbssl_sys_raw_nostd_staticfns",
+    ],
 }
 
 // High-level Rust crate `bssl-crypto`
