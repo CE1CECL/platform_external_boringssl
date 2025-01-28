@@ -8,7 +8,7 @@ branch="$1"
 
 old_revision=$(cat BORINGSSL_REVISION)
 rm -Rf src
-git clone https://boringssl.googlesource.com/boringssl src
+git clone https://boringssl.googlesource.com/boringssl -b fips-20250107 src
 cd src
 if [ "$branch" ]; then
   git checkout "$branch"
