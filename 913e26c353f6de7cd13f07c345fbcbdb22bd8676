@@ -16,6 +16,24 @@
       "message": "See email thread, but I think you\u0027ll need to sync to an upstream FIPS branch, not HEAD.",
       "revId": "913e26c353f6de7cd13f07c345fbcbdb22bd8676",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9acae0_b255bf6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-28T15:30:32Z",
+      "side": 1,
+      "message": "Doing so in https://android-review.git.corp.google.com/c/platform/external/boringssl/+/3464776, so I\u0027ll abandon this",
+      "parentUuid": "be8c0ddf_fab366b5",
+      "revId": "913e26c353f6de7cd13f07c345fbcbdb22bd8676",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
