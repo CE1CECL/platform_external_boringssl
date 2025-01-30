@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78c3d7b_1f34d437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-01-30T22:34:49Z",
+      "side": 1,
+      "message": "Mostly rubberstamp LGTM since I don\u0027t know Soong. Thanks!",
+      "revId": "e6b4fb70a7eff2aa1676091ba4730b86e1a09f3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f96d823_3172f8fe",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-01-30T22:34:49Z",
+      "side": 1,
+      "message": "Mildly annoying that this can\u0027t be synthesized automatically, but eh whatever.",
+      "revId": "e6b4fb70a7eff2aa1676091ba4730b86e1a09f3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
