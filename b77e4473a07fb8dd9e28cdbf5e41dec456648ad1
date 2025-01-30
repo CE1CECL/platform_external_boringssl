@@ -22,6 +22,30 @@
       },
       "revId": "b77e4473a07fb8dd9e28cdbf5e41dec456648ad1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff22af1_a7082dec",
+        "filename": "BORINGSSL_REVISION",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-30T10:18:43Z",
+      "side": 1,
+      "message": "I\u0027ll need to do another one with the cp of the second spake cl anyways, so I\u0027ll leave that for later, but I might as well submit this since it is ready.",
+      "parentUuid": "abf682c9_4e0ee34c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "b77e4473a07fb8dd9e28cdbf5e41dec456648ad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
