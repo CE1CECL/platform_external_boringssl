@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ee37ba_ceb1407a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-30T13:18:35Z",
+      "side": 1,
+      "message": "Presubmit failure _looks_ like someone else\u0027s issue so you\u0027re probably fine.",
+      "revId": "9886a2d8c71a08904a5d8bfd0b1551fbda1d5546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
