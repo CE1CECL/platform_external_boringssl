@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf682c9_4e0ee34c",
+        "filename": "BORINGSSL_REVISION",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-30T10:17:01Z",
+      "side": 1,
+      "message": "This isn\u0027t the latest revision on the branch, and the latest one contains updates to ssl/ so I think it\u0027s worth picking up. Doesn\u0027t necessarily have to be in this CL though.\n\nhttps://boringssl.googlesource.com/boringssl/+log/refs/heads/fips-20250107",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "b77e4473a07fb8dd9e28cdbf5e41dec456648ad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
