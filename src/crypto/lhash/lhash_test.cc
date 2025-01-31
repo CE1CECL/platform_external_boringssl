@@ -1,4 +1,4 @@
-/* Copyright 2014 The BoringSSL Authors
+/* Copyright (c) 2014, Google Inc.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -19,8 +19,8 @@
 #include <string.h>
 
 #include <algorithm>
-#include <map>
 #include <memory>
+#include <map>
 #include <string>
 #include <utility>
 #include <vector>
@@ -31,8 +31,6 @@
 
 #include "internal.h"
 
-
-namespace {
 
 DEFINE_LHASH_OF(char)
 
@@ -88,13 +86,12 @@ TEST(LHashTest, Basic) {
       }
       std::sort(expected.begin(), expected.end());
 
-      lh_char_doall_arg(
-          lh.get(),
-          [](char *ptr, void *arg) {
-            ValueList *out = reinterpret_cast<ValueList *>(arg);
-            out->push_back(ptr);
-          },
-          &actual);
+      lh_char_doall_arg(lh.get(),
+                        [](char *ptr, void *arg) {
+                          ValueList *out = reinterpret_cast<ValueList *>(arg);
+                          out->push_back(ptr);
+                        },
+                        &actual);
       std::sort(actual.begin(), actual.end());
       EXPECT_EQ(expected, actual);
     }
@@ -144,5 +141,3 @@ TEST(LHashTest, Basic) {
     }
   }
 }
-
-}  // namespace

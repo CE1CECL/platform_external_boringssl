@@ -1,4 +1,4 @@
-/* Copyright 2024 The BoringSSL Authors
+/* Copyright (c) 2024, Google Inc.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -132,7 +132,7 @@ impl Bignum {
         ret
     }
 
-    pub fn as_ffi_ptr(&self) -> *const bssl_sys::BIGNUM {
+    pub unsafe fn as_ffi_ptr(&self) -> *const bssl_sys::BIGNUM {
         &self.0
     }
 }

@@ -1,4 +1,4 @@
-/* Copyright 2023 The BoringSSL Authors
+/* Copyright (c) 2023, Google Inc.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -123,7 +123,8 @@ bool TemporaryFile::Init(bssl::Span<const uint8_t> content) {
   path_ = path;
 #else
   std::string path = temp_dir + "bssl_tmp_file.XXXXXX";
-  int fd = mkstemp(path.data());
+  // TODO(davidben): Use |path.data()| when we require C++17.
+  int fd = mkstemp(&path[0]);
   if (fd < 0) {
     perror("Could not create temporary file");
     return false;
@@ -207,7 +208,8 @@ bool TemporaryDirectory::Init() {
   }
 #else
   path += "bssl_tmp_dir.XXXXXX";
-  if (mkdtemp(path.data()) == nullptr) {
+  // TODO(davidben): Use |path.data()| when we require C++17.
+  if (mkdtemp(&path[0]) == nullptr) {
     perror("Could not make temporary directory");
     return false;
   }

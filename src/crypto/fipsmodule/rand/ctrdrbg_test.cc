@@ -1,4 +1,4 @@
-/* Copyright 2017 The BoringSSL Authors
+/* Copyright (c) 2017, Google Inc.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above

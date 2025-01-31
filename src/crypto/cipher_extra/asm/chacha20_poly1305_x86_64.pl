@@ -37,9 +37,13 @@ open OUT,"| \"$^X\" \"$xlate\" $flavour \"$output\"";
 $avx = 2;
 
 $code.=<<___;
+.text
+.extern OPENSSL_ia32cap_P
+
+chacha20_poly1305_constants:
+
 .section .rodata
 .align 64
-chacha20_poly1305_constants:
 .Lchacha20_consts:
 .byte 'e','x','p','a','n','d',' ','3','2','-','b','y','t','e',' ','k'
 .byte 'e','x','p','a','n','d',' ','3','2','-','b','y','t','e',' ','k'
@@ -440,10 +444,10 @@ poly_hash_ad_internal:
 #                             union chacha20_poly1305_open_data *aead_data)
 #
 $code.="
-.globl chacha20_poly1305_open_nohw
-.type chacha20_poly1305_open_nohw,\@function,6
+.globl chacha20_poly1305_open
+.type chacha20_poly1305_open,\@function,6
 .align 64
-chacha20_poly1305_open_nohw:
+chacha20_poly1305_open:
 .cfi_startproc
     _CET_ENDBR
     push %rbp
@@ -481,8 +485,13 @@ $code.="
 $code.="
     mov %rdx, $inl
     mov $adl, 0+$len_store
-    mov $inl, 8+$len_store
-
+    mov $inl, 8+$len_store\n";
+$code.="
+    mov OPENSSL_ia32cap_P+8(%rip), %eax
+    and \$`(1<<5) + (1<<8)`, %eax # Check both BMI2 and AVX2 are present
+    xor \$`(1<<5) + (1<<8)`, %eax
+    jz chacha20_poly1305_open_avx2\n" if ($avx>1);
+$code.="
     cmp \$128, $inl
     jbe .Lopen_sse_128
     # For long buffers, prepare the poly key first
@@ -849,7 +858,7 @@ $code.="
         movdqa $C2, $B2
         movdqa $D2, $C2
     jmp .Lopen_sse_128_xor_hash
-.size chacha20_poly1305_open_nohw, .-chacha20_poly1305_open_nohw
+.size chacha20_poly1305_open, .-chacha20_poly1305_open
 .cfi_endproc
 
 ################################################################################
@@ -858,10 +867,10 @@ $code.="
 #                             size_t plaintext_len, const uint8_t *ad,
 #                             size_t ad_len,
 #                             union chacha20_poly1305_seal_data *data);
-.globl  chacha20_poly1305_seal_nohw
-.type chacha20_poly1305_seal_nohw,\@function,6
+.globl  chacha20_poly1305_seal
+.type chacha20_poly1305_seal,\@function,6
 .align 64
-chacha20_poly1305_seal_nohw:
+chacha20_poly1305_seal:
 .cfi_startproc
     _CET_ENDBR
     push %rbp
@@ -900,8 +909,13 @@ $code.="
     addq %rdx, $inl
     mov $adl, 0+$len_store
     mov $inl, 8+$len_store
-    mov %rdx, $inl
-
+    mov %rdx, $inl\n";
+$code.="
+    mov OPENSSL_ia32cap_P+8(%rip), %eax
+    and \$`(1<<5) + (1<<8)`, %eax # Check both BMI2 and AVX2 are present
+    xor \$`(1<<5) + (1<<8)`, %eax
+    jz chacha20_poly1305_seal_avx2\n" if ($avx>1);
+$code.="
     cmp \$128, $inl
     jbe .Lseal_sse_128
     # For longer buffers, prepare the poly key + some stream
@@ -1357,7 +1371,7 @@ $code.="
     mov %r8, $itr2
     call poly_hash_ad_internal
     jmp .Lseal_sse_128_tail_xor
-.size chacha20_poly1305_seal_nohw, .-chacha20_poly1305_seal_nohw
+.size chacha20_poly1305_seal, .-chacha20_poly1305_seal
 .cfi_endproc\n";
 }
 
@@ -1629,48 +1643,20 @@ $chacha_body = &gen_chacha_round_avx2(20, ".Lrol16(%rip)") .
 
 $code.="
 ###############################################################################
-.globl chacha20_poly1305_open_avx2
-.type chacha20_poly1305_open_avx2,\@function,6
+.type chacha20_poly1305_open_avx2,\@abi-omnipotent
 .align 64
 chacha20_poly1305_open_avx2:
 .cfi_startproc
-    _CET_ENDBR
-    push %rbp
-.cfi_push %rbp
-    push %rbx
-.cfi_push %rbx
-    push %r12
-.cfi_push %r12
-    push %r13
-.cfi_push %r13
-    push %r14
-.cfi_push %r14
-    push %r15
-.cfi_push %r15
-    # We write the calculated authenticator back to keyp at the end, so save
-    # the pointer on the stack too.
-    push $keyp
-.cfi_push $keyp
-    sub \$288 + $xmm_storage + 32, %rsp
-.cfi_adjust_cfa_offset 288 + 32
 
-    lea 32(%rsp), %rbp
-    and \$-32, %rbp\n";
-$code.="
-    movaps %xmm6,16*0+$xmm_store
-    movaps %xmm7,16*1+$xmm_store
-    movaps %xmm8,16*2+$xmm_store
-    movaps %xmm9,16*3+$xmm_store
-    movaps %xmm10,16*4+$xmm_store
-    movaps %xmm11,16*5+$xmm_store
-    movaps %xmm12,16*6+$xmm_store
-    movaps %xmm13,16*7+$xmm_store
-    movaps %xmm14,16*8+$xmm_store
-    movaps %xmm15,16*9+$xmm_store\n" if ($win64);
-$code.="
-    mov %rdx, $inl
-    mov $adl, 0+$len_store
-    mov $inl, 8+$len_store
+# Since the AVX2 function operates in the frame of the SSE function, we just copy the frame state to over here
+.cfi_push %rbp
+.cfi_push %rbx
+.cfi_push %r12
+.cfi_push %r13
+.cfi_push %r14
+.cfi_push %r15
+.cfi_push $keyp
+.cfi_adjust_cfa_offset 288 + 32
 
     vzeroupper
     vmovdqa .Lchacha20_consts(%rip), $A0
@@ -2127,49 +2113,20 @@ $code.="
 .cfi_endproc
 ###############################################################################
 ###############################################################################
-.globl chacha20_poly1305_seal_avx2
-.type chacha20_poly1305_seal_avx2,\@function,6
+.type chacha20_poly1305_seal_avx2,\@abi-omnipotent
 .align 64
 chacha20_poly1305_seal_avx2:
 .cfi_startproc
-    _CET_ENDBR
-    push %rbp
+
+# Since the AVX2 function operates in the frame of the SSE function, we just copy the frame state to over here
 .cfi_push %rbp
-    push %rbx
 .cfi_push %rbx
-    push %r12
 .cfi_push %r12
-    push %r13
 .cfi_push %r13
-    push %r14
 .cfi_push %r14
-    push %r15
-.cfi_push %r15   
-# We write the calculated authenticator back to keyp at the end, so save
-# the pointer on the stack too.
-    push $keyp
+.cfi_push %r15
 .cfi_push $keyp
-    sub \$288 + $xmm_storage + 32, %rsp
 .cfi_adjust_cfa_offset 288 + 32
-    lea 32(%rsp), %rbp
-    and \$-32, %rbp\n";
-$code.="
-    movaps %xmm6,16*0+$xmm_store
-    movaps %xmm7,16*1+$xmm_store
-    movaps %xmm8,16*2+$xmm_store
-    movaps %xmm9,16*3+$xmm_store
-    movaps %xmm10,16*4+$xmm_store
-    movaps %xmm11,16*5+$xmm_store
-    movaps %xmm12,16*6+$xmm_store
-    movaps %xmm13,16*7+$xmm_store
-    movaps %xmm14,16*8+$xmm_store
-    movaps %xmm15,16*9+$xmm_store\n" if ($win64);
-$code.="
-    mov 56($keyp), $inl  # extra_in_len
-    addq %rdx, $inl
-    mov $adl, 0+$len_store
-    mov $inl, 8+$len_store
-    mov %rdx, $inl
 
     vzeroupper
     vmovdqa .Lchacha20_consts(%rip), $A0

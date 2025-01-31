@@ -1,4 +1,4 @@
-/* Copyright 2024 The BoringSSL Authors
+/* Copyright (c) 2024, Google Inc.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -15,11 +15,10 @@
 #if !defined(OPENSSL_HEADER_BSSL_PKI_VERIFY_ERROR_H_) && defined(__cplusplus)
 #define OPENSSL_HEADER_BSSL_PKI_VERIFY_ERROR_H_
 
-#include <openssl/base.h>
-
 #include <string>
+#include <string_view>
 
-BSSL_NAMESPACE_BEGIN
+namespace bssl {
 
 // VerifyError describes certificate chain validation result.
 class OPENSSL_EXPORT VerifyError {
@@ -133,6 +132,6 @@ class OPENSSL_EXPORT VerifyError {
   std::string diagnostic_;
 };
 
-BSSL_NAMESPACE_END
+} // namespace bssl
 
 #endif  // OPENSSL_HEADER_BSSL_PKI_VERIFY_ERROR_H_

@@ -1,4 +1,4 @@
-/* Copyright 2014 The BoringSSL Authors
+/* Copyright (c) 2014, Google Inc.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -37,15 +37,13 @@
 #include <sys/socket.h>
 #include <unistd.h>
 #else
-#include <fcntl.h>
 #include <io.h>
+#include <fcntl.h>
 OPENSSL_MSVC_PRAGMA(warning(push, 3))
 #include <winsock2.h>
 #include <ws2tcpip.h>
 OPENSSL_MSVC_PRAGMA(warning(pop))
 #endif
-
-namespace {
 
 #if !defined(OPENSSL_WINDOWS)
 using Socket = int;
@@ -613,7 +611,7 @@ TEST(BIOTest, Gets) {
       // Empty BIO.
       {"", 256, ""},
   };
-  for (const auto &t : kGetsTests) {
+  for (const auto& t : kGetsTests) {
     SCOPED_TRACE(t.bio);
     SCOPED_TRACE(t.gets_len);
 
@@ -888,5 +886,3 @@ TEST_P(BIOPairTest, TestPair) {
 }
 
 INSTANTIATE_TEST_SUITE_P(All, BIOPairTest, testing::Values(false, true));
-
-}  // namespace

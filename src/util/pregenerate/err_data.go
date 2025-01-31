@@ -1,4 +1,4 @@
-// Copyright 2015 The BoringSSL Authors
+// Copyright (c) 2015, Google Inc.
 //
 // Permission to use, copy, modify, and/or distribute this software for any
 // purpose with or without fee is hereby granted, provided that the above
@@ -125,17 +125,14 @@ type stringWriter interface {
 func (st *stringList) WriteTo(out stringWriter, name string) {
 	list := st.buildList()
 	values := "kOpenSSL" + name + "Values"
-	out.WriteString("extern const uint32_t " + values + "[];\n")
 	out.WriteString("const uint32_t " + values + "[] = {\n")
 	for _, v := range list {
 		fmt.Fprintf(out, "    0x%x,\n", v)
 	}
 	out.WriteString("};\n\n")
-	out.WriteString("extern const size_t " + values + "Len;\n")
 	out.WriteString("const size_t " + values + "Len = sizeof(" + values + ") / sizeof(" + values + "[0]);\n\n")
 
 	stringData := "kOpenSSL" + name + "StringData"
-	out.WriteString("extern const char " + stringData + "[];\n")
 	out.WriteString("const char " + stringData + "[] =\n    \"")
 	for i, c := range st.stringData {
 		if c == 0 {
@@ -207,7 +204,7 @@ type ErrDataTask struct {
 }
 
 func (t *ErrDataTask) Destination() string {
-	return path.Join("gen", t.TargetName, "err_data.cc")
+	return path.Join("gen", t.TargetName, "err_data.c")
 }
 
 func (t *ErrDataTask) Run() ([]byte, error) {
@@ -226,7 +223,7 @@ func (t *ErrDataTask) Run() ([]byte, error) {
 	}
 
 	var out bytes.Buffer
-	out.WriteString(`/* Copyright 2015 The BoringSSL Authors
+	out.WriteString(`/* Copyright (c) 2015, Google Inc.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
