@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8863f9_6d7377a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-02-03T17:54:35Z",
+      "side": 1,
+      "message": "Can you link the breakage? We don\u0027t want to intentionally turn it on widely yet, but since 1.82.0, x-lang LTO is expected to work in the platform as the compilers are now paired.",
+      "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
