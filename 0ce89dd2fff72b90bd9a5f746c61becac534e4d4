@@ -16,6 +16,23 @@
       "message": "Can you link the breakage? We don\u0027t want to intentionally turn it on widely yet, but since 1.82.0, x-lang LTO is expected to work in the platform as the compilers are now paired.",
       "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6729f0fa_5a590ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115178
+      },
+      "writtenOn": "2025-02-03T18:01:49Z",
+      "side": 1,
+      "message": "+2ing so this doesn\u0027t block fixing the build breakage, but echoing Matt that a bug link would help us address this",
+      "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
