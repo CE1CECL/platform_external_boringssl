@@ -33,6 +33,41 @@
       "message": "+2ing so this doesn\u0027t block fixing the build breakage, but echoing Matt that a bug link would help us address this",
       "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9383b6_d34f9502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2025-02-04T02:49:14Z",
+      "side": 1,
+      "message": "This is actually broken right now as they are testing a newer Clang with an older Rustc. 😞. I\u0027m not sure how to help their infra test \"ahead\" of schedule for Rustc without putting another Rust toolchain SWE on-call similarly to what they do to check for upcoming breakages.\n\nhttp://b/392480646 is one such instance of the bug happening for newer updates.",
+      "parentUuid": "3d8863f9_6d7377a1",
+      "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60d78a8_da7b8770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2025-02-04T02:49:14Z",
+      "side": 1,
+      "message": "If you don\u0027t get OWNERS approval tomorrow, please let me know and I can GA+1 as needed.",
+      "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
