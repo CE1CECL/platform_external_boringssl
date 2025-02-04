@@ -103,6 +103,24 @@
       "parentUuid": "fa9383b6_d34f9502",
       "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4b9b5d_d02992f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-02-04T18:04:52Z",
+      "side": 1,
+      "message": "We\u0027ll have to discuss this further elsewhere, but I suspect that testing ToT LLVM is going to have to involve a fresh Rust build in the future, otherwise all the work we did to get a synced LLVM will get thrown out, because we can\u0027t do anything that assumes it\u0027s synced.",
+      "parentUuid": "94c84750_25a4b0cf",
+      "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
