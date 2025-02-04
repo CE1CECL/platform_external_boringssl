@@ -157,6 +157,24 @@
       "parentUuid": "daa9665a_923a0a0b",
       "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2453edbe_f1478f3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2025-02-04T20:13:35Z",
+      "side": 1,
+      "message": "LTO better be able to be turned off, and I don\u0027t think that the forward-looking build is worried about exposing LTO issues early. It\u0027s primarily to get rid of long-pole problems with fixing neglected source files. Testing TOT Clang + TOT Rust 24/7 is a rotation that Android likely can\u0027t support.",
+      "parentUuid": "5c140c4f_00ca91cf",
+      "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
