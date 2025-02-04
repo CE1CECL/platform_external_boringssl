@@ -121,6 +121,24 @@
       "parentUuid": "94c84750_25a4b0cf",
       "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa9665a_923a0a0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2025-02-04T19:55:30Z",
+      "side": 1,
+      "message": "It depends on what they actually want to test. If they really just want to test C++, I think they could just ignore the Rust sources in the build and go from there. TBH, most of the heads-up of these forward-looking Clang builds are about handling build breakages from diagnostic additions. You don\u0027t have to build any Rust code to handle that (or interoperate with Rust code - we could also just turn off LTO on those builds). There are lots of ways to handle this, depending on the results that people expect from those builds. @pirama@google.com as FYI",
+      "parentUuid": "1f4b9b5d_d02992f1",
+      "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
