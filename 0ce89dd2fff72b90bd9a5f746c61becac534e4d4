@@ -139,6 +139,24 @@
       "parentUuid": "1f4b9b5d_d02992f1",
       "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c140c4f_00ca91cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-02-04T20:07:15Z",
+      "side": 1,
+      "message": "Turning of LTO on those builds is possible, but then C++ LTO won\u0027t be tested.\n\nAdditionally, soon it will be very difficult to run a partial Android build without Rust - `bionic` will soon take on a Rust dependency due to icu4x.",
+      "parentUuid": "daa9665a_923a0a0b",
+      "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
