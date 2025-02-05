@@ -175,6 +175,24 @@
       "parentUuid": "5c140c4f_00ca91cf",
       "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306bae11_7118bb6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2025-02-05T18:43:50Z",
+      "side": 1,
+      "message": "Let\u0027s continue discussion in b/392480646.",
+      "parentUuid": "2453edbe_f1478f3f",
+      "revId": "0ce89dd2fff72b90bd9a5f746c61becac534e4d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
