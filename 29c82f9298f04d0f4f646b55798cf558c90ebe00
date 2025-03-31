@@ -16,6 +16,24 @@
       "message": "(defer to +prb for the weird special case of boringssl...)",
       "revId": "29c82f9298f04d0f4f646b55798cf558c90ebe00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd18e47_996e24d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-03-31T10:25:59Z",
+      "side": 1,
+      "message": "Feel free to un-abandon and merge, that\u0027s harmless.",
+      "parentUuid": "1e7219aa_04d8c04d",
+      "revId": "29c82f9298f04d0f4f646b55798cf558c90ebe00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
