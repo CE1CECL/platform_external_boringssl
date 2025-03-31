@@ -34,6 +34,24 @@
       "parentUuid": "1e7219aa_04d8c04d",
       "revId": "29c82f9298f04d0f4f646b55798cf558c90ebe00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220edc75_d288d4f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1625880
+      },
+      "writtenOn": "2025-03-31T13:28:44Z",
+      "side": 1,
+      "message": "main is frozen",
+      "parentUuid": "4cd18e47_996e24d9",
+      "revId": "29c82f9298f04d0f4f646b55798cf558c90ebe00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
