@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b888f12_5f415295",
+        "filename": "src/android/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-04-30T05:40:12Z",
+      "side": 1,
+      "message": "This should probably be called `src/gbl/BUILD` in case it conflicts with upstream platform code",
+      "fixSuggestions": [
+        {
+          "fixId": "5e6738d6_3d82f8e0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/android/BUILD",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "    \"bcm.cc\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53eb1d74d2b284bf59affa015f8ee0ddb3c17165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
