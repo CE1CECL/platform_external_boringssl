@@ -199,3 +199,36 @@ bssl_cc_test(
         "@googletest//:gtest",
     ],
 )
+
+# ANDROID: Targets for gbl are listed below.
+
+filegroup(
+    name = "crypto_sources",
+    srcs = [
+        "crypto/curve25519/curve25519.cc",
+        "crypto/sha/sha1.cc",
+        "crypto/sha/sha256.cc",
+        "crypto/sha/sha512.cc",
+        "crypto/thread_none.cc",
+        "//android:bcm.cpp",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "crypto_internal_headers",
+    srcs = crypto_internal_headers,
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "crypto_headers",
+    srcs = crypto_headers,
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "bcm_internal_headers",
+    srcs = bcm_internal_headers,
+    visibility = ["//visibility:public"],
+)
